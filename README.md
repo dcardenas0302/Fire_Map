@@ -33,10 +33,29 @@ Clone the repo:
 - Go into the folder: `cd Fire_Map`
 - Open index.html in your browser (double-click it, or run “start index.html” on Windows or “open index.html” on Mac).
 
-When it works, you will see the project title and summary at the top, four input fields (Humidity, Wind Speed, Temperature, KBDI), Calculate and Reset buttons, and an output area. Enter values and click Calculate, and a risk score from 0 to 100 appears. Reset clears the fields.
+When it works, you will see the project title and summary at the top, a unit toggle, four input fields (Humidity, Wind Speed, Temperature, and Days Since Rain), Calculate and Reset buttons, and an output area.
 
-### To run the tests:
+### Measurement Units
 
+Fire Map supports two measurement systems:
+
+| Measurement | Imperial | Metric |
+|---|---|---|
+| Temperature | Fahrenheit (°F) | Celsius (°C) |
+| Wind Speed | Miles per hour (mph) | Meters per second (m/s) |
+| Humidity | Percentage (%) | Percentage (%) |
+| Days Since Rain | Days | Days |
+
+### How to use the calculator
+
+1. Select your preferred measurement system using the unit toggle.
+2. Enter the temperature and wind speed using the selected units.
+3. Enter humidity as a percentage.
+4. Enter the number of days since the last rainfall.
+5. Click Calculate to display the wildfire risk score from 0 to 100.
+6. Click Reset to clear the input fields.
+
+Switching between measurement systems updates the temperature and wind speed labels and converts values already entered. Imperial inputs are converted to metric before the wildfire risk is calculated, allowing both measurement systems to use the same risk calculation.
 - Go into the folder: `cd Fire_Map`
 - Install dependencies (first time only): `npm install`
 - Run the tests: `npm test` 
