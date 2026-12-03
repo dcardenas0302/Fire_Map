@@ -39,6 +39,7 @@
 Full table: [risk_register.md](risk_register.md).
 
 - **R1, the toggle brings back the "NaN%" bug (exposure 0.8, owner Noam Garibi).** The toggle changes the numbers in the temperature and wind fields. If it converts an empty field, it could turn into "NaN" and the page shows "Wildfire Risk: NaN%" again, a bug we already fixed in PR4. It ranks high because it's fairly likely and could take some time to track down.
+- **LC-R1, Incorrect or Missing Error Messages ** There are several types of error messages to inform the user of invalid inputs, and they come from two different code files, so there are several instances where the incorrect error message could be a possibility. This risk ranks high because it is likely to happen, it can be meticulous to check every error message, and it can cause us to falsely identify the error message as a calculation or input problem.
 
 ## 3. Change Control
 
@@ -55,4 +56,5 @@ Everything is due by Thu Dec 10. Each piece has its own Issue in Todo.
 | Piece | Owner | Issue |
 |---|---|---|
 | Add a °F/mph and °C/m/s toggle to the page. When the user applies the toggle, the temperature and wind labels change and the numbers already typed are converted to the new units. | Noam Garibi | #114|
+| Update our intro text so that it does not say metric only. Change error messages to be displayed before input is converted, after it is converted, or both depending on toggle and calculation changes. Create tests for these risks, or check for error message correctness. | Liliana Carrillo | #128 |
 | Add the conversion formula from °F/mph to °C/m/s  | Jacobo Ramos | #114|
