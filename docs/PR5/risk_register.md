@@ -8,9 +8,11 @@ Exposure = P x Cost (days). Sorted by exposure, highest first.
 | R1 | Given that the toggle will change the numbers in the temperature and wind fields, then there is concern that an empty or bad value gets turned into "NaN" and the page shows "Wildfire Risk: NaN%" again, the bug we fixed in PR4. | Technical (inherited code) | 0.4 | 3 | 2 | 0.8 | Mitigate | "NaN%" shows on the page or a PR4 test fails in Actions | Noam Garibi | Open |
 | R2 | Given that 22.4 mph is really 10.01 m/s and not exactly 10, then there is concern that the page shows a slightly different risk in °F/mph than in °C/m/s, so a user gets two answers for the same weather. | Technical | 0.5 | 3 | 1 | 0.5 | | | | Open |
 
-| RG-R01| Input Validation regression | Technical| 0.6 | 2 | Cost 3 days | 1.8 days | Mitigate | Negative wind accepted or validation tests fails| Ryder Garcia | Open |
-| R1 | NaN Regression | Category | 0.4 | 3 | Cost 2 days | 0.8 | 0.8 | Trigger | Noam Garibi | Open |
-| RG-R02 | Feature integration delays | Project | 0.4 | 3 | Cost 2 days | 0.8 | Mitigate | Dependancy incomplete by Dec 7 or blocking merge conflict | Ryder Garcia | Open |
-| R2 | Conversion rounding inconsistency | Category | 0.5 | 3 | Cost 1 days | 0.5 | Response | Trigger | Unassigned | Open |
+| ID | Risk (CTC) | Category | P | Impact | Cost (days) | Exposure | Response | Trigger | Owner | Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| RG-R01 | Given that the inherited Fire_Map risk calculator requires valid metric inputs and rejects negative wind speed values, then there is concern that introducing imperial unit conversion could bypass existing input validation and produce misleading wildfire risk percentages. | Technical (inherited code) | 0.6 | 2 | 3 | 1.8 | Mitigate | Negative wind speed accepted in either measurement system or an existing input validation test fails. | Ryder Garcia | Open |
+| R1 | Given that the toggle will change the numbers in the temperature and wind fields, then there is concern that an empty or bad value gets turned into "NaN" and the page shows "Wildfire Risk: NaN%" again, the bug we fixed in PR4. | Technical (inherited code) | 0.4 | 3 | 2 | 0.8 | Mitigate | "NaN%" shows on the page or a PR4 test fails in Actions | Noam Garibi | Open |
+| RG-R02 | Given that multiple teammates are responsible for interconnected interface, conversion, testing, and documentation tasks, then there is concern that delayed or incompatible changes could prevent the team from integrating the feature before the December 10 deadline. | Project | 0.4 | 3 | 2 | 0.8 | Mitigate | A required feature dependency remains incomplete by December 7 or a merge conflict blocks integration. | Ryder Garcia | Open |
+| R2 | Given that 22.4 mph is really 10.01 m/s and not exactly 10, then there is concern that the page shows a slightly different risk in °F/mph than in °C/m/s, so a user gets two answers for the same weather. | Technical | 0.5 | 3 | 1 | 0.5 | | | | Open |
 
 | **CUTOFF** | | | | | | | | | | |
