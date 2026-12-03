@@ -1,12 +1,3 @@
-Ryder Garcia 
-PR5 - Indivudal Risk Assesment 
-Risk RG-R01 Incorrect Unit Conversion 
-
-CTC Statement - Given that the inherited Fire_Map risk calcualtor expects metric wind speed inputs, then there is concernt hat incorrect conversion of imperial inputs could produce incorrect wildfire risk percentages and require additional implementation and regression testing. 
-Category : Technical 
-Probability: 0.6
-Ryder Garcia
-
 
  PR5 - Individual Risk Assessment
 
