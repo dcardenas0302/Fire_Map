@@ -1,6 +1,6 @@
 # PR5 Team Report
 
-**Team number:**
+**Team number:** 8
 
 **Names:** Noam Garibi, Jacobo Ramos Gracia, Liliana Carrillo, Ryder Garcia
 
@@ -57,3 +57,4 @@ Everything is due by Thu Dec 10. Each piece has its own Issue in Todo.
 |---|---|---|
 | Add a °F/mph and °C/m/s toggle to the page. When the user applies the toggle, the temperature and wind labels change and the numbers already typed are converted to the new units. | Noam Garibi | #114|
 | Update our intro text so that it does not say metric only. Change error messages to be displayed before input is converted, after it is converted, or both depending on toggle and calculation changes. Create tests for these risks, or check for error message correctness. | Liliana Carrillo | #128 |
+| Add the conversion formula from °F/mph to °C/m/s  | Jacobo Ramos | #114|
