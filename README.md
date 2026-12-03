@@ -55,6 +55,8 @@ Fire Map supports two measurement systems:
 5. Click Calculate to display the wildfire risk score from 0 to 100.
 6. Click Reset to clear the input fields.
 
+### To run the tests: 
+
 Switching between measurement systems updates the temperature and wind speed labels and converts values already entered. Imperial inputs are converted to metric before the wildfire risk is calculated, allowing both measurement systems to use the same risk calculation.
 - Go into the folder: `cd Fire_Map`
 - Install dependencies (first time only): `npm install`
