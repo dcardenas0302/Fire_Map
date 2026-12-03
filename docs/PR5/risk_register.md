@@ -14,6 +14,7 @@ Exposure = P x Cost (days). Sorted by exposure, highest first.
 | RG-R02 | Given that multiple teammates are responsible for interconnected interface, conversion, testing, and documentation tasks, then there is concern that delayed or incompatible changes could prevent the team from integrating the feature before the December 10 deadline. | Project | 0.4 | 3 | 2 | 0.8 | Mitigate | A required feature dependency remains incomplete by December 7 or a merge conflict blocks integration. | Ryder Garcia | Open |
 
 | ID | Risk (CTC) | Category | P | Impact | Cost (days) | Exposure | Response | Trigger | Owner | Status |
+|---|---|---|---|---|---|---|---|---|---|---|
 | LC-R1 | Given that °F and mph values will require extra steps to use for calculations, there is concern that error messages for invalid or nonexistent °F and mph values will no longer display or will not display correctly. | Project | 0.4 | 3 | 2 | 0.8 | Mitigate | The error message mismatches the input error of the user. | Liliana Carrillo | open |
 | LC-R2 | Given that edits will be made by multiple teammates to the same code and there are no set work or review times for each person, there is concern that our code may diverge significantly and cause merging problems. | Technical | 0.3 | 2 | 2 | 0.6 | Mitigate | There are errors when merging due to large disparities between codebases. | Liliana Carrillo | open |
 
