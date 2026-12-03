@@ -56,3 +56,4 @@ Everything is due by Thu Dec 10. Each piece has its own Issue in Todo.
 | Piece | Owner | Issue |
 |---|---|---|
 | Add a °F/mph and °C/m/s toggle to the page. When the user applies the toggle, the temperature and wind labels change and the numbers already typed are converted to the new units. | Noam Garibi | #114|
+| Update our intro text so that it does not say metric only. Change error messages to be displayed before input is converted, after it is converted, or both depending on toggle and calculation changes. Create tests for these risks, or check for error message correctness. | Liliana Carrillo | #128 |
