@@ -1,6 +1,6 @@
 # PR5 Team Report
 
-**Team number:**
+**Team number:** 8
 
 **Names:** Noam Garibi, Jacobo Ramos Gracia, Liliana Carrillo, Ryder Garcia
 
@@ -55,3 +55,4 @@ Everything is due by Thu Dec 10. Each piece has its own Issue in Todo.
 | Piece | Owner | Issue |
 |---|---|---|
 | Add a °F/mph and °C/m/s toggle to the page. When the user applies the toggle, the temperature and wind labels change and the numbers already typed are converted to the new units. | Noam Garibi | #114|
+| Add the conversion formula from °F/mph to °C/m/s  | Jacobo Ramos | #114|
