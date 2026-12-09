@@ -51,6 +51,8 @@ toggleSpeed.addEventListener('click', () => {
   }
 });
 input2.placeholder = "Enter Wind Speed";
+
+// Humidity and Days since rain
 const input3 = makeLabeledInput("Humidity (%): ");
 input3.type = "number";
 input3.min = 0;
