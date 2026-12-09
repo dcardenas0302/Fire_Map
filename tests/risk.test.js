@@ -119,5 +119,23 @@ describe("Input Boundaries", () => {
       calculateRisk(30, 50, 10, -5);
     }).toThrow(RangeError);
   });
-
 });
+
+  describe("Unit conversion check", () => {
+    const unitConversion = require("../unitconversion.js");
+
+    test("unitConversion converts wind speed from mph to m/s", () => {
+      const mph = 10;
+      const expectedMps = mph / 2.23694;
+      const converted = unitConversion(mph, "windSpeed");
+      expect(converted).toBeCloseTo(expectedMps, 5);
+    });
+    
+    test("unitConversion converts temperature from Celsius to Fahrenheit", () => {
+      const celsius = 25;
+      const expectedFahrenheit = (celsius * 9/5) + 32;
+      const converted = unitConversion(celsius, "temperature");
+      expect(converted).toBeCloseTo(expectedFahrenheit, 5);
+    }
+  );
+  });

@@ -25,3 +25,7 @@ function unitConversion(value, type) {
     }
     return value;
 }
+
+if (typeof module !== "undefined") {
+    module.exports = unitConversion;
+}

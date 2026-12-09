@@ -12,7 +12,7 @@ Given that the new unit toggle allows the user to switch values while the wildfi
 - Exposure: 0.4 x 2 = 0.8
 
 ### JR-02: Inaccurrate weather unit conversion
-Given that the new unit toggle converts temp and wind speed from imperial to metric, there's a concern that the corversion formulas or repeated conversions can result in misleading estimates.
+Given that the new unit toggle converts temp and wind speed from imperial to metric, there's a concern that the conversion formulas or repeated conversions can result in misleading estimates.
 
 - Category: Technical
 - P: 0.2
