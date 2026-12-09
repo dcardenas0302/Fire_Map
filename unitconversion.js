@@ -1,7 +1,4 @@
 /**
- * Conversion list:
- * Wind Speed: 1 m/s = 2.23694 mph
- * Temperature: Celsius to Fahrenheit: (°C × 9/5) + 32 = °F
  * 
  * I need a way to check what kind of input the user has entered.
  * So in the unserinput.js I need a button or so that toggles the type of input 
@@ -15,13 +12,13 @@
 
 function unitConversion(value, type) {
 
-    if (type === "windSpeed") {
+    if (type === "mph") {
         // Convert wind speed from mph to m/s
         return value / 2.23694;
     }
-    if (type === "temperature") {
-        // Convert temperature from Celsius to Fahrenheit
-        return (value * 9/5) + 32;
+    if (type === "°F") {
+        // Convert temperature from fareinheit to celsius
+        return (value - 32) * 5/9;
     }
     return value;
 }

@@ -26,7 +26,7 @@ Given that 22.4 mph is really 10.01 m/s and not exactly 10 there is concern that
 - Mitigation: If a field is empty the toggle leaves it empty instead of converting it. I also make sure the PR4 tests still pass before I open my PR.
 - Monitoring: I watch for "NaN%" on the page or a test failing in GitHub Actions.
 - Management: If it happens, I undo my toggle change, fix it, and add a test for that case before trying again.
-- Status: Open
+- Status: Closed (trigger never fired, see docs/FINAL/noam_garibi.md)
 
 ## AI Disclosure
 I used Claude Code to help generate templates for for md files.
