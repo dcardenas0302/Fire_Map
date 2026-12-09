@@ -74,6 +74,11 @@ button.addEventListener("click", () => {
     return;
   }
   
+  // TODO: Add input type toggle for wind speed (m/s or mph) 
+  // and temperature (C or F) and 
+  // convert accordingly before calling calculateRisk.
+
+
   try {
   const risk = calculateRisk(temp, humidity, windSpeed, daysSinceRain);
   output.style.color = "black";
