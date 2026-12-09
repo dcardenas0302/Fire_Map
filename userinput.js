@@ -14,18 +14,51 @@ function makeLabeledInput(labelText, placeholder) {
   return input;
 }
 
-const input1 = makeLabeledInput("Temperature (C): ");
-input1.placeholder = "";
-const input2 = makeLabeledInput("Wind Speed (m/s): ");
-input2.placeholder = "";
+// Temperature input along with it's toggle
+const input1 = makeLabeledInput("Temperature: ");
+input1.dataset.unit = '°C'
+const toggleTemp = document.createElement('button');
+toggleTemp.textContent = "°C";
+input1.insertAdjacentElement('afterend', toggleTemp)
+
+toggleTemp.addEventListener('click', () => {
+  if (input1.dataset.unit == '°C') {
+    input1.dataset.unit = '°F';
+    toggleTemp.textContent = '°F';
+  } else{
+    input1.dataset.unit = '°C';
+    toggleTemp.textContent = "°C"
+
+  }
+});
+input1.placeholder = "Enter Temperature";
+
+// Set windspeed along with its toggle
+const input2 = makeLabeledInput("Wind Speed: ");
+input2.dataset.unit = 'm/s'
+const toggleSpeed = document.createElement('button');
+toggleSpeed.textContent = "m/s";
+input2.insertAdjacentElement('afterend', toggleSpeed)
+
+toggleSpeed.addEventListener('click', () => {
+  if (input2.dataset.unit == 'm/s') {
+    input2.dataset.unit = 'mph';
+    toggleSpeed.textContent = 'mph';
+  } else{
+    input2.dataset.unit = 'm/s';
+    toggleSpeed.textContent = "m/s"
+
+  }
+});
+input2.placeholder = "Enter Wind Speed";
 const input3 = makeLabeledInput("Humidity (%): ");
 input3.type = "number";
 input3.min = 0;
 input3.max = 100;
-input3.style.width = "50px";
-input3.placeholder = "";
+input3.style.width = "100px";
+input3.placeholder = "Enter Humidity";
 const input4 = makeLabeledInput("Days Since Rain: ");
-input4.placeholder = "";
+input4.placeholder = "Enter Days Since Rain";
 
 const button = document.createElement("button");
 button.textContent = "Submit";
@@ -41,9 +74,17 @@ output.id = "output";
 document.body.appendChild(output);
 
 button.addEventListener("click", () => {
+  let input1Val = input1.value;
+  if (input1.dataset.unit == '°F'){
+    input1Val = (input1.value - 32) * 5/9;
+  }
+  let input2Val = input2.value;
+  if (input2.dataset.unit == 'mph'){
+    input2Val = input2.value / 2.23694
+  }
 
-  const temp = parseFloat(input1.value);
-  const windSpeed = parseFloat(input2.value);
+  const temp = parseFloat(input1Val);
+  const windSpeed = parseFloat(input2Val);
   const humidity = parseFloat(input3.value);
   const daysSinceRain = parseFloat(input4.value);
 
@@ -73,10 +114,6 @@ button.addEventListener("click", () => {
     output.style.color = "red";
     return;
   }
-  
-  // TODO: Add input type toggle for wind speed (m/s or mph) 
-  // and temperature (C or F) and 
-  // convert accordingly before calling calculateRisk.
 
 
   try {
