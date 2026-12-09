@@ -17,6 +17,7 @@ function makeLabeledInput(labelText, placeholder) {
 // Temperature input along with it's toggle
 const input1 = makeLabeledInput("Temperature: ");
 input1.dataset.unit = '°C'
+input1.type = "number";
 const toggleTemp = document.createElement('button');
 toggleTemp.textContent = "°C";
 input1.insertAdjacentElement('afterend', toggleTemp)
@@ -36,6 +37,7 @@ input1.placeholder = "Enter Temperature";
 // Set windspeed along with its toggle
 const input2 = makeLabeledInput("Wind Speed: ");
 input2.dataset.unit = 'm/s'
+input2.type = "number";
 const toggleSpeed = document.createElement('button');
 toggleSpeed.textContent = "m/s";
 input2.insertAdjacentElement('afterend', toggleSpeed)
@@ -60,6 +62,7 @@ input3.max = 100;
 input3.style.width = "100px";
 input3.placeholder = "Enter Humidity";
 const input4 = makeLabeledInput("Days Since Rain: ");
+input4.type = "number";
 input4.placeholder = "Enter Days Since Rain";
 
 const button = document.createElement("button");
