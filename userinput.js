@@ -76,14 +76,8 @@ output.id = "output";
 document.body.appendChild(output);
 
 button.addEventListener("click", () => {
-  let input1Val = input1.value;
-  if (input1.dataset.unit == '°F'){
-    input1Val = (input1.value - 32) * 5/9;
-  }
-  let input2Val = input2.value;
-  if (input2.dataset.unit == 'mph'){
-    input2Val = input2.value / 2.23694
-  }
+  const input1Val = unitConversion(input1.value, input1.dataset.unit);
+  const input2Val = unitConversion(input2.value, input2.dataset.unit);
 
   const temp = parseFloat(input1Val);
   const windSpeed = parseFloat(input2Val);

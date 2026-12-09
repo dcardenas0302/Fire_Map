@@ -9,13 +9,15 @@ describe("Missing input validation", () => {
 
     // Prevent the test from needing the real risk calculation
     global.calculateRisk = jest.fn(() => 50);
+    global.unitConversion = require("./unitconversion.js");
 
     require("./userinput.js");
   });
 
   test("LC-03: blank humidity identifies Humidity as missing", () => {
     const inputs = document.querySelectorAll("input");
-    const button = document.querySelector("button");
+    const button = [...document.querySelectorAll("button")]
+      .find((b) => b.textContent === "Submit");
 
     inputs[0].value = "30"; // Temperature
     inputs[1].value = "10"; // Wind speed

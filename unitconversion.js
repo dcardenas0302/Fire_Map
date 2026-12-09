@@ -15,13 +15,13 @@
 
 function unitConversion(value, type) {
 
-    if (type === "windSpeed") {
+    if (type === "mph") {
         // Convert wind speed from mph to m/s
         return value / 2.23694;
     }
-    if (type === "temperature") {
-        // Convert temperature from Celsius to Fahrenheit
-        return (value * 9/5) + 32;
+    if (type === "°F") {
+        // Convert temperature from fareinheit to celsius
+        return (value - 32) * 5/9;
     }
     return value;
 }
