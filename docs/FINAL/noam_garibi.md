@@ -8,7 +8,7 @@ Issue: https://github.com/dcardenas0302/Fire_Map/issues/114
 I did not do AC3 (converting the number already typed in the field when you switch). The toggle just changes which unit the number is read as and the conversion happens on Submit. Converting the field on every click would round the number each time you switch back and forth. This is overly complicated and it similar functionality led to bugs in the past.
 
 ## My Code
-- PR: TODO (link once merged)
+- PR: https://github.com/dcardenas0302/Fire_Map/pull/136 
 
 ## My Tests
 Tests are in [toggle.test.js](../../toggle.test.js).
