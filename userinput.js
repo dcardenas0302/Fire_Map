@@ -95,32 +95,24 @@ output.id = "output";
 document.body.appendChild(output);
 
 button.addEventListener("click", () => {
-  const input1Val = unitConversion(input1.value, input1.dataset.unit);
-  const input2Val = unitConversion(input2.value, input2.dataset.unit);
-
-  const temp = parseFloat(input1Val);
-  const windSpeed = parseFloat(input2Val);
-  const humidity = parseFloat(input3.value);
-  const daysSinceRain = parseFloat(input4.value);
-
-
+  
 // Check whether any field was left blank
   const missingFields = [];
 
   if (input1.value.trim() === "") {
-    missingFields.push("Invalid Temperature");
+    missingFields.push("Blank Temperature");
   }
 
   if (input2.value.trim() === "") {
-    missingFields.push("Invalid Wind Speed");
+    missingFields.push("Blank Wind Speed");
   }
 
-  if (input3.value.trim() === "" || input3.value.trim() < 0) {
-    missingFields.push("Invalid Humidity");
+  if (input3.value.trim() === "") {
+    missingFields.push("Blank Humidity");
   }
 
   if (input4.value.trim() === "") {
-    missingFields.push("Invalid Days Since Rain");
+    missingFields.push("Blank Days Since Rain");
   }
 
   if (missingFields.length > 0) {
@@ -130,6 +122,14 @@ button.addEventListener("click", () => {
     return;
   }
 
+  const input1Val = unitConversion(input1.value, input1.dataset.unit);
+  const input2Val = unitConversion(input2.value, input2.dataset.unit);
+
+  const temp = parseFloat(input1Val);
+  const windSpeed = parseFloat(input2Val);
+  const humidity = parseFloat(input3.value);
+  const daysSinceRain = parseFloat(input4.value);
+  
 
   try {
   const risk = calculateRisk(temp, humidity, windSpeed, daysSinceRain);
