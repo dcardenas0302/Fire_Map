@@ -35,7 +35,7 @@ describe("RQ-03: Wildfire Risk Calculation", () => {
   // TC-05
   test("more days without rain increases risk", () => {
     const recentRain = calculateRisk(30, 40, 10, 0);
-    const drought = calculateRisk(30, 40, 10, 20);
+    const drought = calculateRisk(30, 40, 10, 7);
     expect(drought).toBeGreaterThan(recentRain);
   });
 
@@ -47,7 +47,7 @@ describe("RQ-03: Wildfire Risk Calculation", () => {
 
   // TC-07
   test("extreme conditions remain within range", () => {
-    const risk = calculateRisk(45, 5, 30, 60);
+    const risk = calculateRisk(45, 5, 30, 7);
     expect(validRisk(risk)).toBe(true);
   });
 
@@ -92,6 +92,14 @@ test("LC-08: non-number days since rain is rejected as invalid", () => {
     calculateRisk(30, 50, 10, 'e');
   }).toThrow("Days since rain must be a number");
 });
+  
+//LC-09 — Reject days since rain above 7
+test("LC-09: days since rain above 7 is rejected", () => {
+  expect(() => {
+    calculateRisk(30, 50, 10, 8);
+  }).toThrow("Days since rain must be between 0 and 7");
+});
+
 });
 
 describe("Input Boundaries", () => {

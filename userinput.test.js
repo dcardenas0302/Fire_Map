@@ -28,6 +28,7 @@ describe("Missing input validation", () => {
 
     const output = document.querySelector("#output");
 
-    expect(output.textContent).toContain("Humidity");
+    expect(output.textContent).toBe("Error: Blank Humidity");
+    expect(output.style.color).toBe("red");
   });
 });
