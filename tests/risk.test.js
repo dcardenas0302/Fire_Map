@@ -119,5 +119,22 @@ describe("Input Boundaries", () => {
       calculateRisk(30, 50, 10, -5);
     }).toThrow(RangeError);
   });
-
 });
+
+  describe("Unit conversion check", () => {
+    const unitConversion = require("../unitconversion.js");
+
+    test("unitConversion converts wind speed from mph to m/s", () => {
+      expect(unitConversion(22.3694, "mph")).toBeCloseTo(10, 5);
+    });
+
+    test("unitConversion converts temperature from Fahrenheit to Celsius", () => {
+      expect(unitConversion(86, "°F")).toBeCloseTo(30, 5);
+      expect(unitConversion(32, "°F")).toBeCloseTo(0, 5);
+    });
+
+    test("unitConversion leaves °C and m/s values unchanged", () => {
+      expect(unitConversion(25, "°C")).toBe(25);
+      expect(unitConversion(5, "m/s")).toBe(5);
+    });
+  });
