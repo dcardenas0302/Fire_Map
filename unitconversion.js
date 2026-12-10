@@ -1,7 +1,4 @@
 /**
- * Conversion list:
- * Wind Speed: 1 m/s = 2.23694 mph
- * Temperature: Celsius to Fahrenheit: (°C × 9/5) + 32 = °F
  * 
  * I need a way to check what kind of input the user has entered.
  * So in the unserinput.js I need a button or so that toggles the type of input 
