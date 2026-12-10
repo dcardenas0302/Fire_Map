@@ -16,7 +16,7 @@ Given that °F and mph values will require extra steps to use for calculations, 
 - Mitigation: If °F or mph values go through a different calculation and set of code, make sure the proper error messages are still connected to the input values, and change triggers for error messages depending on if inputs will be evaluated before or after conversion, or both.
 - Monitoring: Make sure previous tests still pass, and check for correct error messages when using the website.
 - Management: If improper or non-existent error messages happen, I will use the input that triggered that response to trace what part of the code the bug could be in, fix it, and create a test for it.
-- Status: Open
+- Status: closed
 
 ### R2: Conflicting merges due to inconsistent or incompatible reviews and edits.
 Given that edits will be made by multiple teammates to the same code and there are no set work or review times for each person, there is concern that our code may diverge significantly and cause merging problems.
