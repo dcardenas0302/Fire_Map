@@ -23,9 +23,17 @@ input1.insertAdjacentElement('afterend', toggleTemp)
 
 toggleTemp.addEventListener('click', () => {
   if (input1.dataset.unit == '°C') {
+    if (input1.value.trim() !== "" &&
+        Number.isFinite(Number(input1.value))) {
+      input1.value = String(Number(input1.value) * 9 / 5 + 32);
+    }
     input1.dataset.unit = '°F';
     toggleTemp.textContent = '°F';
   } else{
+    if (input1.value.trim() !== "" &&
+        Number.isFinite(Number(input1.value))) {
+      input1.value = String(unitConversion(Number(input1.value), '°F'));
+    }
     input1.dataset.unit = '°C';
     toggleTemp.textContent = "°C"
 
@@ -42,9 +50,17 @@ input2.insertAdjacentElement('afterend', toggleSpeed)
 
 toggleSpeed.addEventListener('click', () => {
   if (input2.dataset.unit == 'm/s') {
+    if (input2.value.trim() !== "" &&
+        Number.isFinite(Number(input2.value))) {
+      input2.value = String(Number(input2.value) * 2.23694);
+    }
     input2.dataset.unit = 'mph';
     toggleSpeed.textContent = 'mph';
   } else{
+    if (input2.value.trim() !== "" &&
+        Number.isFinite(Number(input2.value))) {
+      input2.value = String(unitConversion(Number(input2.value), 'mph'));
+    }
     input2.dataset.unit = 'm/s';
     toggleSpeed.textContent = "m/s"
 
