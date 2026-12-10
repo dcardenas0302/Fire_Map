@@ -27,10 +27,11 @@ if (wind < 0) {
   throw new RangeError("Wind speed must be 0 or greater");
 }
 
-if (daysSinceRain < 0) {
-  throw new RangeError("Days since rain must be 0 or greater");
+if (daysSinceRain < 0 || daysSinceRain > 7) {
+  throw new RangeError("Days since rain must be between 0 and 7");
 }
 
+  
   // Clamp inputs to safe physical bounds
   const h = Math.max(0, Math.min(100, humidity));
   const u = wind;
