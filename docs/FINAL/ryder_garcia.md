@@ -11,7 +11,7 @@ Assigned Issue: https://github.com/dcardenas0302/Fire_Map/issues/116
 
 
 
-3. My Code
+2. My Code
    - [PR #122 - Unit Documentation](https://github.com/dcardenas0302/Fire_Map/pull/122) — Updated the website introduction and README to document both imperial and metric measurement systems.
 - [PR #132 - Unit Toggle Acceptance Tests and Conversion Fixes](https://github.com/dcardenas0302/Fire_Map/pull/132) — Implemented acceptance and regression tests and corrected the automatic temperature and wind speed conversions when switching between measurement systems.
 
@@ -28,15 +28,16 @@ Both pull requests were successfully merged into main.
 
 Before Testing - Red 
 The intitial acceptance tests failed because the unit toggle had not yet been integrated into my branch. The tests also intially expected a dropdown selector ratehr than the temperature and wind speed toggle buttons implmented by the team. 
-screenshots/ryder_garcia_test_before.png
+![Before testing](screenshots/ryder_garcia_test_before.png)
 After integrating the latest changes from main and updating the tests to use the correct toggle buttons, RG-07 and RG-08 passed. However RG-06 continued to fail because swithchin from F to C changed the unit label but didn't convert the existing temp valye from 86 to 30. 
-screenshots/ryder_garcia_test_before2.png
+![Additional before testing](screenshots/ryder_garcia_test_before2.png)
 
 After testing - Green 
 I corrected the temp and wind speef toggle handles to automatically convert exisitng numerical values when switching betwen imperialk and metric measurement systems. I also updated the acceptance tests to work with the team's toggle buttons and conversion functions. 
-screenshots/ryder_garcia_test_after.png
-screenshots/ryder_garcia_test_after2.png
-screenshots/ryder_garcia_test_after3.png
+![After testing](screenshots/ryder_garcia_test_after.png)
+![Additional after testing](screenshots/ryder_garcia_test_after2.png)
+![Final passing tests](screenshots/ryder_garcia_test_after3.png)
+Test File: [ryder_unit_toggle.test.js](../../tests/ryder_unit_toggle.test.js)
 
 4. Full Suite
 After PR#132 was successfully emrged into main on Dec 9, 2026, the full regression test suite was automatically executed through GitHub Actions. 
@@ -54,6 +55,9 @@ After PR#132 was successfully emrged into main on Dec 9, 2026, the full regressi
 - Branch: main
 - Merge Commit: 47a7920
 - Execution Time: 0.95 seconds
+
+  ![Full regression suite](screenshots/ryder_garcia_full_suite.png)
+  
 
 All 27 tests passed, including the exisitng regression tests and the newly implemented unit toggle acceptance tests. No failing tests remained after the merge. 
 https://github.com/dcardenas0302/Fire_Map/actions/runs/48466178107/job/148878666450\
@@ -79,7 +83,8 @@ screenshots/ryder_garcia_full_suite.png
 
    Final Status: Became an issue.
 
-   Shared Risk Register: /PR5/risk_register.md
+   Shared Risk Register: [Risk Register](../PR5/risk_register.md)
+   
 
 7. Ai Disclosure
    I used ChatGPT to assist with intepreting assingment requirements, learning how to use GitHub and GitHub Actions, and also interpret and analyze inherited code. 
