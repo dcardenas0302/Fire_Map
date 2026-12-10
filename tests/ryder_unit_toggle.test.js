@@ -1,8 +1,7 @@
-/**
- * @jest-environment jsdom
- */
+/** @jest-environment jsdom */
 
 const calculateRisk = require("../risk.js");
+const unitConversion = require("../unitconversion.js");
 
 describe("Ryder Garcia - Unit Toggle Acceptance Tests", () => {
   let inputs;
@@ -13,6 +12,7 @@ describe("Ryder Garcia - Unit Toggle Acceptance Tests", () => {
     document.body.innerHTML = "";
 
     global.calculateRisk = calculateRisk;
+    global.unitConversion = unitConversion;
 
     require("../userinput.js");
 
@@ -23,32 +23,38 @@ describe("Ryder Garcia - Unit Toggle Acceptance Tests", () => {
     ).find((button) =>
       /^(submit|calculate)$/i.test(button.textContent.trim())
     );
+
+    expect(submitButton).toBeDefined();
   });
 
   afterEach(() => {
     delete global.calculateRisk;
+    delete global.unitConversion;
   });
 
   function selectUnits(unit) {
-    const toggle = document.querySelector("select");
+    const tempToggle = inputs[0].nextElementSibling;
+    const windToggle = inputs[1].nextElementSibling;
 
-    expect(toggle).not.toBeNull();
+    expect(tempToggle).not.toBeNull();
+    expect(windToggle).not.toBeNull();
 
-    const option = Array.from(toggle.options).find((option) => {
-      const text = option.textContent;
+    expect(tempToggle.tagName).toBe("BUTTON");
+    expect(windToggle.tagName).toBe("BUTTON");
 
-      return unit === "imperial"
-        ? /mph/i.test(text)
-        : /m\/s/i.test(text);
-    });
+    const targetTemp = unit === "imperial" ? "°F" : "°C";
+    const targetWind = unit === "imperial" ? "mph" : "m/s";
 
-    expect(option).toBeDefined();
+    if (tempToggle.textContent.trim() !== targetTemp) {
+      tempToggle.click();
+    }
 
-    toggle.value = option.value;
+    if (windToggle.textContent.trim() !== targetWind) {
+      windToggle.click();
+    }
 
-    toggle.dispatchEvent(
-      new Event("change", { bubbles: true })
-    );
+    expect(tempToggle.textContent.trim()).toBe(targetTemp);
+    expect(windToggle.textContent.trim()).toBe(targetWind);
   }
 
   function enterWeather(temp, wind, humidity, days) {
@@ -80,7 +86,7 @@ describe("Ryder Garcia - Unit Toggle Acceptance Tests", () => {
     const imperialRisk =
       document.querySelector("#output").textContent;
 
-    expect(imperialRisk).toMatch(/^Wildfire Risk: \d+%$/);
+    expect(imperialRisk).toMatch(/^Wildfire Risk: \d+(\.\d+)?%$/);
 
     selectUnits("metric");
 
@@ -91,7 +97,7 @@ describe("Ryder Garcia - Unit Toggle Acceptance Tests", () => {
     const metricRisk =
       document.querySelector("#output").textContent;
 
-    expect(metricRisk).toMatch(/^Wildfire Risk: \d+%$/);
+    expect(metricRisk).toMatch(/^Wildfire Risk: \d+(\.\d+)?%$/);
 
     expect(imperialRisk).toBe(metricRisk);
   });
@@ -112,4 +118,3 @@ describe("Ryder Garcia - Unit Toggle Acceptance Tests", () => {
     expect(output).not.toContain("Wildfire Risk:");
   });
 });
-
